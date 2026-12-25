@@ -1,4 +1,6 @@
 void main() {
+
+
     Card[] mycards = new Card[3];
     mycards[0] = new Card(1,"Hallo Welt", "Hello World");
     mycards[1] = new Card(2,"Deutsch", "German");
@@ -6,6 +8,9 @@ void main() {
 
     CardSet mySet = new CardSet("DE-EN", mycards);
 
-    IO.println(mySet.toString());
+    IO.println(mycards[0].getVisibleText());
+    IO.println("--------------------");
+    mycards[0].flipCard();
+    IO.println(mycards[0].getVisibleText());
 
 }
