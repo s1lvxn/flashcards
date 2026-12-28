@@ -8,9 +8,9 @@ void main() {
 
     CardSet mySet = new CardSet("DE-EN", mycards);
 
-    IO.println(mycards[0].getVisibleText());
-    IO.println("--------------------");
-    mycards[0].flipCard();
-    IO.println(mycards[0].getVisibleText());
+
+
+    MainWindow frame = new MainWindow(mySet);
+
 
 }
