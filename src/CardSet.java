@@ -10,11 +10,7 @@ public class CardSet {
     }
 
     public String toString() {
-        String result = "Set: " + name + "\n--------------------\n";
-        for (int i = 0; i < cards.length; i++) {
-            result += cards[i].toString() +"\n--------------------\n";
-        }
-        return  result;
+        return name;
     }
 
 
