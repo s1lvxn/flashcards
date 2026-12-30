@@ -7,11 +7,14 @@ public class MainWindow {
     JPanel buttonPanel;
     JButton flipButton;
     JButton nextButton;
+    JComboBox dropDownSets;
+    Database conn;
     JFrame window = new JFrame("flashcard");
     int cardNumber = 0;
 
-    MainWindow(CardSet cards){
-        this.cSet = cards;
+    MainWindow(Database conn){
+        this.conn = conn;
+        this.cSet = conn.allSets.getFirst();
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setSize(600,600);
         addElements();
@@ -30,7 +33,7 @@ public class MainWindow {
 
         //Button Panel
         this.buttonPanel = new JPanel();
-        this.buttonPanel.setSize(100,100);
+        this.buttonPanel.setSize(400,200);
 
         //Flip Button
         this.flipButton = new JButton("Flip");
@@ -44,7 +47,16 @@ public class MainWindow {
         this.buttonPanel.add(nextButton);
         this.nextButton.addActionListener(l -> nextCardButton());
 
+        //Dropdown Sets
+        IO.println("Number of Sets found in DB: " + conn.allSets.toArray().length);
+        this.dropDownSets = new JComboBox<>(conn.allSets.toArray());
+        this.dropDownSets.setFont(buttonFont);
+        this.buttonPanel.add(dropDownSets);
+        this.dropDownSets.addActionListener(l -> changeSet());
 
+
+
+        //Add Elements to Window
         this.window.add(buttonPanel, BorderLayout.SOUTH);
     }
 
@@ -56,6 +68,13 @@ public class MainWindow {
     void nextCardButton(){
         cardNumber++;
         this.cardLabel.setText(cSet.cards[cardNumber].getVisibleText());
+    }
+
+    void changeSet(){
+        int index = dropDownSets.getSelectedIndex();
+        cSet = conn.allSets.get(index);
+        conn.allSets.get(index).shuffle();
+        this.cardLabel.setText(cSet.cards[0].getVisibleText());
     }
 
 
